@@ -1,0 +1,502 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+local LocalPlayer = Players.LocalPlayer
+local Parent = CoreGui
+
+local Existing = Parent:FindFirstChild("XenoThemeWindow")
+if Existing then
+	Existing:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "XenoThemeWindow"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.Parent = Parent
+
+local Overlay = Instance.new("Frame")
+Overlay.Name = "Overlay"
+Overlay.Size = UDim2.new(1, 0, 1, 0)
+Overlay.BackgroundColor3 = Color3.fromRGB(8, 10, 18)
+Overlay.BackgroundTransparency = 0.25
+Overlay.BorderSizePixel = 0
+Overlay.Parent = ScreenGui
+
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.AnchorPoint = Vector2.new(0.5, 0.5)
+Main.Position = UDim2.new(0.5, 0, 0.5, 0)
+Main.Size = UDim2.new(0, 720, 0, 430)
+Main.BackgroundColor3 = Color3.fromRGB(15, 18, 28)
+Main.BorderSizePixel = 0
+Main.Parent = Overlay
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 18)
+MainCorner.Parent = Main
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Thickness = 1.2
+MainStroke.Color = Color3.fromRGB(60, 92, 255)
+MainStroke.Transparency = 0.45
+MainStroke.Parent = Main
+
+local MainGradient = Instance.new("UIGradient")
+MainGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(18, 21, 33)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(11, 13, 21)),
+})
+MainGradient.Rotation = 90
+MainGradient.Parent = Main
+
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0, 76)
+TopBar.BackgroundTransparency = 1
+TopBar.Parent = Main
+
+local Title = Instance.new("TextLabel")
+Title.Position = UDim2.new(0, 24, 0, 16)
+Title.Size = UDim2.new(0, 320, 0, 26)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.GothamBold
+Title.Text = "Xeno"
+Title.TextColor3 = Color3.fromRGB(245, 247, 255)
+Title.TextSize = 24
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Position = UDim2.new(0, 24, 0, 42)
+Subtitle.Size = UDim2.new(0, 420, 0, 18)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.Text = "Modern neon layout for a cleaner executor-style window"
+Subtitle.TextColor3 = Color3.fromRGB(158, 168, 196)
+Subtitle.TextSize = 13
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+Subtitle.Parent = TopBar
+
+local WindowTag = Instance.new("TextLabel")
+WindowTag.AnchorPoint = Vector2.new(1, 0)
+WindowTag.Position = UDim2.new(1, -20, 0, 20)
+WindowTag.Size = UDim2.new(0, 96, 0, 28)
+WindowTag.BackgroundColor3 = Color3.fromRGB(30, 36, 56)
+WindowTag.BorderSizePixel = 0
+WindowTag.Font = Enum.Font.GothamSemibold
+WindowTag.Text = "XENO UI"
+WindowTag.TextColor3 = Color3.fromRGB(110, 202, 255)
+WindowTag.TextSize = 12
+WindowTag.Parent = TopBar
+
+local TagCorner = Instance.new("UICorner")
+TagCorner.CornerRadius = UDim.new(0, 10)
+TagCorner.Parent = WindowTag
+
+local TagStroke = Instance.new("UIStroke")
+TagStroke.Color = Color3.fromRGB(110, 202, 255)
+TagStroke.Transparency = 0.7
+TagStroke.Parent = WindowTag
+
+local Sidebar = Instance.new("Frame")
+Sidebar.Name = "Sidebar"
+Sidebar.Position = UDim2.new(0, 18, 0, 82)
+Sidebar.Size = UDim2.new(0, 170, 1, -100)
+Sidebar.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
+Sidebar.BorderSizePixel = 0
+Sidebar.Parent = Main
+
+local SidebarCorner = Instance.new("UICorner")
+SidebarCorner.CornerRadius = UDim.new(0, 14)
+SidebarCorner.Parent = Sidebar
+
+local SidebarStroke = Instance.new("UIStroke")
+SidebarStroke.Color = Color3.fromRGB(72, 86, 127)
+SidebarStroke.Transparency = 0.6
+SidebarStroke.Parent = Sidebar
+
+local SidebarGradient = Instance.new("UIGradient")
+SidebarGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(22, 26, 40)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 18, 28)),
+})
+SidebarGradient.Rotation = 90
+SidebarGradient.Parent = Sidebar
+
+local SidebarLayout = Instance.new("UIListLayout")
+SidebarLayout.Padding = UDim.new(0, 10)
+SidebarLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+SidebarLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+SidebarLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SidebarLayout.Parent = Sidebar
+
+local SidebarPadding = Instance.new("UIPadding")
+SidebarPadding.PaddingTop = UDim.new(0, 16)
+SidebarPadding.PaddingLeft = UDim.new(0, 14)
+SidebarPadding.PaddingRight = UDim.new(0, 14)
+SidebarPadding.Parent = Sidebar
+
+local function makeButton(parent, text, accent)
+	local Button = Instance.new("TextButton")
+	Button.Size = UDim2.new(1, 0, 0, 42)
+	Button.BackgroundColor3 = Color3.fromRGB(28, 33, 50)
+	Button.BorderSizePixel = 0
+	Button.AutoButtonColor = false
+	Button.Font = Enum.Font.GothamSemibold
+	Button.Text = text
+	Button.TextColor3 = Color3.fromRGB(238, 241, 255)
+	Button.TextSize = 13
+	Button.Parent = parent
+
+	local ButtonCorner = Instance.new("UICorner")
+	ButtonCorner.CornerRadius = UDim.new(0, 12)
+	ButtonCorner.Parent = Button
+
+	local ButtonStroke = Instance.new("UIStroke")
+	ButtonStroke.Color = accent
+	ButtonStroke.Transparency = 0.78
+	ButtonStroke.Parent = Button
+
+	local ButtonGradient = Instance.new("UIGradient")
+	ButtonGradient.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(38, 45, 67)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(23, 27, 41)),
+	})
+	ButtonGradient.Rotation = 90
+	ButtonGradient.Parent = Button
+
+	Button.MouseEnter:Connect(function()
+		TweenService:Create(Button, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(37, 44, 67)}):Play()
+	end)
+
+	Button.MouseLeave:Connect(function()
+		TweenService:Create(Button, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(28, 33, 50)}):Play()
+	end)
+
+	return Button
+end
+
+makeButton(Sidebar, "Home", Color3.fromRGB(110, 202, 255))
+makeButton(Sidebar, "Scripts", Color3.fromRGB(111, 255, 185))
+makeButton(Sidebar, "Theme", Color3.fromRGB(255, 199, 102))
+makeButton(Sidebar, "About", Color3.fromRGB(255, 117, 156))
+
+local Content = Instance.new("Frame")
+Content.Name = "Content"
+Content.Position = UDim2.new(0, 202, 0, 82)
+Content.Size = UDim2.new(1, -220, 1, -100)
+Content.BackgroundTransparency = 1
+Content.Parent = Main
+
+local HeaderCard = Instance.new("Frame")
+HeaderCard.Size = UDim2.new(1, 0, 0, 98)
+HeaderCard.BackgroundColor3 = Color3.fromRGB(21, 25, 39)
+HeaderCard.BorderSizePixel = 0
+HeaderCard.Parent = Content
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 16)
+HeaderCorner.Parent = HeaderCard
+
+local HeaderStroke = Instance.new("UIStroke")
+HeaderStroke.Color = Color3.fromRGB(80, 94, 134)
+HeaderStroke.Transparency = 0.7
+HeaderStroke.Parent = HeaderCard
+
+local HeaderGradient = Instance.new("UIGradient")
+HeaderGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 33, 53)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(16, 18, 28)),
+})
+HeaderGradient.Parent = HeaderCard
+
+local HeaderGlow = Instance.new("Frame")
+HeaderGlow.Size = UDim2.new(1, 0, 0, 4)
+HeaderGlow.BackgroundColor3 = Color3.fromRGB(110, 202, 255)
+HeaderGlow.BackgroundTransparency = 0.25
+HeaderGlow.BorderSizePixel = 0
+HeaderGlow.Parent = HeaderCard
+
+local HeaderGlowCorner = Instance.new("UICorner")
+HeaderGlowCorner.CornerRadius = UDim.new(0, 16)
+HeaderGlowCorner.Parent = HeaderGlow
+
+local HeaderTitle = Instance.new("TextLabel")
+HeaderTitle.BackgroundTransparency = 1
+HeaderTitle.Position = UDim2.new(0, 18, 0, 14)
+HeaderTitle.Size = UDim2.new(0, 380, 0, 24)
+HeaderTitle.Font = Enum.Font.GothamBold
+HeaderTitle.Text = "Ready for a cleaner layout"
+HeaderTitle.TextColor3 = Color3.fromRGB(248, 250, 255)
+HeaderTitle.TextSize = 20
+HeaderTitle.TextXAlignment = Enum.TextXAlignment.Left
+HeaderTitle.Parent = HeaderCard
+
+local HeaderBody = Instance.new("TextLabel")
+HeaderBody.BackgroundTransparency = 1
+HeaderBody.Position = UDim2.new(0, 18, 0, 42)
+HeaderBody.Size = UDim2.new(1, -36, 0, 38)
+HeaderBody.Font = Enum.Font.Gotham
+HeaderBody.Text = "Compact spacing, stronger hierarchy, and a darker executor-style finish."
+HeaderBody.TextColor3 = Color3.fromRGB(166, 176, 206)
+HeaderBody.TextSize = 13
+HeaderBody.TextXAlignment = Enum.TextXAlignment.Left
+HeaderBody.TextYAlignment = Enum.TextYAlignment.Top
+HeaderBody.TextWrapped = true
+HeaderBody.Parent = HeaderCard
+
+local EditorCard = Instance.new("Frame")
+EditorCard.Name = "EditorCard"
+EditorCard.Position = UDim2.new(0, 0, 0, 114)
+EditorCard.Size = UDim2.new(1, 0, 1, -114)
+EditorCard.BackgroundColor3 = Color3.fromRGB(17, 20, 31)
+EditorCard.BorderSizePixel = 0
+EditorCard.Parent = Content
+
+local EditorCorner = Instance.new("UICorner")
+EditorCorner.CornerRadius = UDim.new(0, 16)
+EditorCorner.Parent = EditorCard
+
+local EditorStroke = Instance.new("UIStroke")
+EditorStroke.Color = Color3.fromRGB(66, 80, 120)
+EditorStroke.Transparency = 0.7
+EditorStroke.Parent = EditorCard
+
+local EditorPadding = Instance.new("UIPadding")
+EditorPadding.PaddingTop = UDim.new(0, 16)
+EditorPadding.PaddingBottom = UDim.new(0, 16)
+EditorPadding.PaddingLeft = UDim.new(0, 16)
+EditorPadding.PaddingRight = UDim.new(0, 16)
+EditorPadding.Parent = EditorCard
+
+local EditorTitle = Instance.new("TextLabel")
+EditorTitle.BackgroundTransparency = 1
+EditorTitle.Size = UDim2.new(1, 0, 0, 18)
+EditorTitle.Font = Enum.Font.GothamSemibold
+EditorTitle.Text = "Script Preview"
+EditorTitle.TextColor3 = Color3.fromRGB(110, 202, 255)
+EditorTitle.TextSize = 14
+EditorTitle.TextXAlignment = Enum.TextXAlignment.Left
+EditorTitle.Parent = EditorCard
+
+local EditorBox = Instance.new("TextBox")
+EditorBox.Position = UDim2.new(0, 0, 0, 28)
+EditorBox.Size = UDim2.new(1, 0, 1, -86)
+EditorBox.BackgroundColor3 = Color3.fromRGB(12, 15, 24)
+EditorBox.BorderSizePixel = 0
+EditorBox.ClearTextOnFocus = false
+EditorBox.MultiLine = true
+EditorBox.Font = Enum.Font.Code
+EditorBox.PlaceholderText = "Paste your script here..."
+EditorBox.Text = "-- Xeno themed window\n-- Replace this preview text with your own script content"
+EditorBox.TextColor3 = Color3.fromRGB(233, 236, 245)
+EditorBox.TextSize = 14
+EditorBox.TextXAlignment = Enum.TextXAlignment.Left
+EditorBox.TextYAlignment = Enum.TextYAlignment.Top
+EditorBox.TextWrapped = false
+EditorBox.Parent = EditorCard
+
+local EditorCorner2 = Instance.new("UICorner")
+EditorCorner2.CornerRadius = UDim.new(0, 14)
+EditorCorner2.Parent = EditorBox
+
+local EditorStroke2 = Instance.new("UIStroke")
+EditorStroke2.Color = Color3.fromRGB(54, 64, 93)
+EditorStroke2.Transparency = 0.58
+EditorStroke2.Parent = EditorBox
+
+local ButtonRow = Instance.new("Frame")
+ButtonRow.BackgroundTransparency = 1
+ButtonRow.Position = UDim2.new(0, 0, 1, -42)
+ButtonRow.Size = UDim2.new(1, 0, 0, 34)
+ButtonRow.Parent = EditorCard
+
+local RowLayout = Instance.new("UIListLayout")
+RowLayout.FillDirection = Enum.FillDirection.Horizontal
+RowLayout.Padding = UDim.new(0, 10)
+RowLayout.SortOrder = Enum.SortOrder.LayoutOrder
+RowLayout.Parent = ButtonRow
+
+local function actionButton(text, background, accent)
+	local Button = Instance.new("TextButton")
+	Button.Size = UDim2.new(0, 116, 1, 0)
+	Button.BackgroundColor3 = background
+	Button.BorderSizePixel = 0
+	Button.AutoButtonColor = false
+	Button.Font = Enum.Font.GothamSemibold
+	Button.Text = text
+	Button.TextColor3 = Color3.fromRGB(248, 250, 255)
+	Button.TextSize = 13
+	Button.Parent = ButtonRow
+
+	local Corner = Instance.new("UICorner")
+	Corner.CornerRadius = UDim.new(0, 12)
+	Corner.Parent = Button
+
+	local Stroke = Instance.new("UIStroke")
+	Stroke.Color = accent
+	Stroke.Transparency = 0.55
+	Stroke.Parent = Button
+
+	Button.MouseEnter:Connect(function()
+		TweenService:Create(Button, TweenInfo.new(0.12), {BackgroundColor3 = background:Lerp(Color3.new(1, 1, 1), 0.08)}):Play()
+	end)
+
+	Button.MouseLeave:Connect(function()
+		TweenService:Create(Button, TweenInfo.new(0.12), {BackgroundColor3 = background}):Play()
+	end)
+
+	return Button
+end
+
+local RunButton = actionButton("Run", Color3.fromRGB(54, 92, 255), Color3.fromRGB(110, 202, 255))
+local ClearButton = actionButton("Clear", Color3.fromRGB(39, 48, 73), Color3.fromRGB(105, 118, 153))
+local CopyButton = actionButton("Copy", Color3.fromRGB(30, 120, 92), Color3.fromRGB(111, 255, 185))
+
+local Status = Instance.new("TextLabel")
+Status.BackgroundTransparency = 1
+Status.AnchorPoint = Vector2.new(1, 0.5)
+Status.Position = UDim2.new(1, 0, 1, -25)
+Status.Size = UDim2.new(0, 260, 0, 18)
+Status.Font = Enum.Font.Gotham
+Status.Text = "Status: idle"
+Status.TextColor3 = Color3.fromRGB(162, 173, 198)
+Status.TextSize = 12
+Status.TextXAlignment = Enum.TextXAlignment.Right
+Status.Parent = EditorCard
+
+RunButton.MouseButton1Click:Connect(function()
+	Status.Text = "Status: preview mode only"
+	TweenService:Create(HeaderGlow, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(111, 255, 185)}):Play()
+end)
+
+ClearButton.MouseButton1Click:Connect(function()
+	EditorBox.Text = ""
+	Status.Text = "Status: cleared"
+end)
+
+CopyButton.MouseButton1Click:Connect(function()
+	if setclipboard then
+		setclipboard(EditorBox.Text)
+		Status.Text = "Status: copied to clipboard"
+	else
+		Status.Text = "Status: clipboard not available"
+	end
+end)
+
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.AnchorPoint = Vector2.new(1, 0)
+CloseButton.Position = UDim2.new(1, -18, 0, 56)
+CloseButton.Size = UDim2.new(0, 28, 0, 28)
+CloseButton.BackgroundColor3 = Color3.fromRGB(42, 47, 68)
+CloseButton.BorderSizePixel = 0
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 130, 130)
+CloseButton.TextSize = 14
+CloseButton.AutoButtonColor = false
+CloseButton.Parent = TopBar
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 10)
+CloseCorner.Parent = CloseButton
+
+local MinButton = Instance.new("TextButton")
+MinButton.Name = "MinButton"
+MinButton.AnchorPoint = Vector2.new(1, 0)
+MinButton.Position = UDim2.new(1, -56, 0, 56)
+MinButton.Size = UDim2.new(0, 28, 0, 28)
+MinButton.BackgroundColor3 = Color3.fromRGB(42, 47, 68)
+MinButton.BorderSizePixel = 0
+MinButton.Font = Enum.Font.GothamBold
+MinButton.Text = "-"
+MinButton.TextColor3 = Color3.fromRGB(110, 202, 255)
+MinButton.TextSize = 18
+MinButton.AutoButtonColor = false
+MinButton.Parent = TopBar
+
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(0, 10)
+MinCorner.Parent = MinButton
+
+local Expanded = true
+
+CloseButton.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy()
+end)
+
+MinButton.MouseButton1Click:Connect(function()
+	Expanded = not Expanded
+	local targetSize = Expanded and UDim2.new(0, 720, 0, 430) or UDim2.new(0, 720, 0, 76)
+	TweenService:Create(Main, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = targetSize}):Play()
+	Sidebar.Visible = Expanded
+	Content.Visible = Expanded
+	WindowTag.Visible = Expanded
+	MinButton.Text = Expanded and "-" or "+"
+end)
+
+local Dragging = false
+local DragStart = nil
+local StartPos = nil
+
+local function updateDrag(input)
+	local delta = input.Position - DragStart
+	Main.Position = UDim2.new(StartPos.X.Scale, StartPos.X.Offset + delta.X, StartPos.Y.Scale, StartPos.Y.Offset + delta.Y)
+end
+
+TopBar.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		Dragging = true
+		DragStart = input.Position
+		StartPos = Main.Position
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				Dragging = false
+			end
+		end)
+	end
+end)
+
+TopBar.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		if Dragging then
+			updateDrag(input)
+		end
+	end
+end)
+
+TweenService:Create(Main, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(0, 720, 0, 430)}):Play()
+
+-- Extra large close 'X' at the very top of the window (centered)
+local TopClose = Instance.new("TextButton")
+TopClose.Name = "TopClose"
+TopClose.AnchorPoint = Vector2.new(0.5, 0)
+TopClose.Position = UDim2.new(0.5, 0, 0, 8)
+TopClose.Size = UDim2.new(0, 38, 0, 28)
+TopClose.BackgroundColor3 = Color3.fromRGB(40, 45, 65)
+TopClose.BorderSizePixel = 0
+TopClose.Font = Enum.Font.GothamBold
+TopClose.Text = "✕"
+TopClose.TextColor3 = Color3.fromRGB(255, 120, 120)
+TopClose.TextSize = 18
+TopClose.AutoButtonColor = false
+TopClose.ZIndex = 5
+TopClose.Parent = Main
+
+local TopCloseCorner = Instance.new("UICorner")
+TopCloseCorner.CornerRadius = UDim.new(0, 10)
+TopCloseCorner.Parent = TopClose
+
+TopClose.MouseEnter:Connect(function()
+	TweenService:Create(TopClose, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(56, 61, 90)}):Play()
+end)
+TopClose.MouseLeave:Connect(function()
+	TweenService:Create(TopClose, TweenInfo.new(0.12), {BackgroundColor3 = Color3.fromRGB(40, 45, 65)}):Play()
+end)
+
+TopClose.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy()
+end)
